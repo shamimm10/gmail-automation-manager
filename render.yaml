@@ -1,9 +1,12 @@
 # Render one-click deploy (free tier for testing — NOT guaranteed 24/7, see docs/DEPLOYMENT.md)
 # In Render: New > Blueprint > connect this repo. Fill the env vars in Render dashboard.
+# Free tier only: no persistent disk (disk is paid on Render), no card needed.
+# Note: without a disk, the SQLite DB resets on redeploy/restart — for testing only.
 services:
   - type: web
     name: gmail-automation-manager
     env: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn backend.app:app --host 0.0.0.0 --port $PORT
     envVars:
@@ -19,7 +22,3 @@ services:
         value: sqlite:///./data/gmail_manager.db
       - key: DEMO_MODE
         value: "0"
-    disk:
-      name: gam-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
