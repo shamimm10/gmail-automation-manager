@@ -1,0 +1,21 @@
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222c;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4f8cff;--green:#2fbf71;--amber:#f5a623;--red:#e5484d;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:20px 12px;position:sticky;top:0;height:100vh}
+.logo{font-size:18px;font-weight:700;padding:6px 10px 18px}.logo span{color:var(--accent)}
+.nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}
+.main{flex:1;padding:24px;max-width:1100px}
+h1{font-size:22px;margin:4px 0 16px}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card .n{font-size:26px;font-weight:700}.card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}
+.badge{padding:2px 8px;border-radius:20px;font-size:12px;background:var(--panel2)}
+.badge.connected,.badge.completed{background:#123f2a;color:#7be0a8}.badge.authorization_required{background:#4a3410;color:#ffcf7a}.badge.failed,.badge.access_revoked{background:#4a1719;color:#ff9a9e}
+button.btn{background:var(--accent);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+button.btn.ghost{background:var(--panel2);color:var(--text)}
+input,select{padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text)}
+.demo{border:1px dashed var(--amber);padding:10px;border-radius:8px;color:var(--amber);font-size:13px;margin-bottom:16px}
+@media(max-width:700px){.sidebar{width:64px}.sidebar .nav button span,.logo span{display:none}.main{padding:14px}}
