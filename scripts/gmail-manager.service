@@ -1,0 +1,23 @@
+# systemd example — run on a VPS (e.g. Oracle Always Free) for 24/7.
+# Copy to /etc/systemd/system/gmail-manager.service (API) and
+# gmail-worker.service (same file, ExecStart changed to the worker),
+# then: systemctl daemon-reload && systemctl enable --now gmail-manager gmail-worker
+[Unit]
+Description=Gmail Automation Manager API
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/gmail-automation-manager
+EnvironmentFile=/opt/gmail-automation-manager/.env
+ExecStart=/opt/gmail-automation-manager/.venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+# --- worker variant: copy this file to gmail-worker.service and replace ExecStart with:
+# ExecStart=/opt/gmail-automation-manager/.venv/bin/python -m worker.worker
+# (Restart=always gives automatic worker restart.)
