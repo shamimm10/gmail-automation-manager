@@ -1,0 +1,25 @@
+# Render one-click deploy (free tier for testing — NOT guaranteed 24/7, see docs/DEPLOYMENT.md)
+# In Render: New > Blueprint > connect this repo. Fill the env vars in Render dashboard.
+services:
+  - type: web
+    name: gmail-automation-manager
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./data/gmail_manager.db
+      - key: DEMO_MODE
+        value: "0"
+    disk:
+      name: gam-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

@@ -1,0 +1,17 @@
+# 24/7 deployment, 0-budget local / free-cloud shape.
+# api = control plane + dashboard. worker = autonomous background worker.
+# Both share the ./data volume, so the queue + DB survive container restarts.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["python", "-m", "worker.worker"]
+    env_file: .env
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
+    depends_on: [api]
