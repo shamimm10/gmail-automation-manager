@@ -1,0 +1,6 @@
+email,label,auth_status,notes
+demo.alice@example.com,Demo Alice,authorization_required,DEMO DATA ONLY — not a real Gmail account
+demo.bob@example.com,Demo Bob,authorization_required,DEMO DATA ONLY — not a real Gmail account
+demo.carol@example.com,Demo Carol,authorization_required,DEMO DATA ONLY — not a real Gmail account
+demo.dan@example.com,Demo Dan,authorization_required,DEMO DATA ONLY — not a real Gmail account
+demo.eve@example.com,Demo Eve,authorization_required,DEMO DATA ONLY — not a real Gmail account
